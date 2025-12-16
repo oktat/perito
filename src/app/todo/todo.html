@@ -1,5 +1,13 @@
 <h2>Tennivalók</h2>
 
-<form>
-    
-</form>
+<label>Teendő</label>
+<input [(ngModel)]="newtodo" class="form-control">
+
+<button class="btn btn-primary mt-2" (click)="addTodo()">Hozzáadás</button>
+
+<hr>
+<ul class="list-group">
+    @for(todo of todos; track todo) {
+        <li class="list-group-item">{{ todo }}</li>
+    }
+</ul>

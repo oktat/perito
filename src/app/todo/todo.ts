@@ -1,19 +1,27 @@
 import { Component } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-todo',
-  imports: [ReactiveFormsModule],
+  imports: [FormsModule],
   templateUrl: './todo.html',
   styleUrl: './todo.css',
 })
 export class Todo {
-  todos: any;
-  todoForm: any;
 
-  constructor(private builder: FormBuilder) {}
+  newtodo: any;
+  todos: any[] = [];
+
+  constructor() {}
 
   ngOnInit() {
-    
+
   }
+
+  addTodo() {
+    this.todos.push(this.newtodo)
+    this.newtodo = ""
+  }
+
+  renderTodos() {}
 }
